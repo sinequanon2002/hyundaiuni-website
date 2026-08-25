@@ -43,29 +43,8 @@ export default async function BlogDetailPage({ params }: Props) {
   const post = result.data;
   void incrementBlogViews(post.id);
 
-  const articleSchema = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: post.title,
-    description: post.excerpt || extractDescription(post.content),
-    datePublished: post.created_at,
-    dateModified: post.updated_at ?? post.created_at,
-    author: { "@type": "Organization", name: "현대유앤아이" },
-    publisher: {
-      "@type": "Organization",
-      name: "현대유앤아이",
-      logo: { "@type": "ImageObject", url: "/images/logo.png" },
-    },
-    ...(post.thumbnail_url && { image: post.thumbnail_url }),
-  };
-
   return (
     <main className="min-h-dvh bg-white">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
-      />
-
       <section className="max-w-3xl mx-auto px-4 py-10 md:py-16">
         {/* 뒤로가기 */}
         <Link

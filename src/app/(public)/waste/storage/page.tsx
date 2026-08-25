@@ -10,60 +10,9 @@ export const metadata: Metadata = {
     "지정폐기물 법정 보관기간(45일), 보관 창고·용기 기준, 표지판 설치 방법, 위반 시 처벌 규정(7년 이하 징역·과태료)까지 폐기물관리법 기준으로 정리했습니다.",
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "지정폐기물 보관기간은 얼마나 되나요?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "일반 지정폐기물은 발생일로부터 45일 이내에 처리해야 합니다. 의료폐기물은 종류에 따라 다르며, 격리의료폐기물 7일, 위해의료폐기물(조직물류 등) 15일, 일반의료폐기물 30일, 냉동 보관 시 최대 60일까지 허용됩니다. 단, 천재지변 등 정당한 사유로 시·도지사 승인을 받은 경우 예외가 적용됩니다.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "지정폐기물 보관 창고 기준은 무엇인가요?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "폐기물이 흩날리거나 누출되지 않도록 전용 보관 시설을 갖춰야 하며, 바닥은 시멘트·아스팔트 등으로 포장해 지하수 오염을 방지해야 합니다. 또한 빗물 유입을 막을 수 있는 지붕이나 덮개를 반드시 설치해야 합니다.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "지정폐기물 보관 용기 기준은 무엇인가요?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "폐기물의 성상(액체·고체 등)에 따라 부식되거나 파손되지 않는 재질의 용기를 사용해야 합니다. 휘발성 폐유기용제 등은 밀폐 용기에 보관해야 하며, 서로 화학 반응을 일으킬 수 있는 폐기물은 반드시 용기를 분리해야 합니다.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "지정폐기물 보관기간을 초과하면 어떤 처벌을 받나요?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "보관기간 위반 및 보관기준 미준수 시 1천만원 이하의 과태료와 행정처분(개선명령·영업정지 등)을 받을 수 있습니다. 「폐기물관리법 시행령」 별표5 기준이 적용됩니다.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "지정폐기물 보관 표지판 규격은 어떻게 되나요?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "지정폐기물 보관 표지판은 가로 60cm 이상 × 세로 40cm 이상 크기로, 노란색 바탕에 검은색 글자로 제작해야 합니다. 폐기물 종류, 취급 주의사항, 보관 가능 용량, 보관기간, 관리책임자를 기재해야 합니다.",
-      },
-    },
-  ],
-};
-
 export default function WasteStoragePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
       <div className="max-w-5xl mx-auto px-4 py-12 md:py-20 animate-fade-in-up">
         <div className="text-center mb-16">
           <h2 className="text-2xl md:text-3xl font-bold mb-4 text-navy-900">지정폐기물 보관방법</h2>

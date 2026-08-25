@@ -1,57 +1,14 @@
 import { MetadataRoute } from 'next';
 
+// 검색엔진(Google/Naver/Bing 등) 키워드 검색 + AI 학습·인용(GPTBot, Google-Extended,
+// ClaudeBot, PerplexityBot 등 GEO/AEO 크롤러) 전면 차단. 사이트맵도 제공하지 않음.
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://hyundaiuni.kr';
-
   return {
     rules: [
       {
-        // 일반 크롤러: 관리자·인증·API 경로 차단
         userAgent: '*',
-        allow: '/',
-        disallow: [
-          '/api/',
-          '/login',
-          '/settings',
-          '/users',
-          '/inquiries',
-          '/notices/new',
-          '/notices/*/edit',
-          '/gallery/new',
-          '/gallery/*/edit',
-        ],
-      },
-      {
-        // GPTBot (ChatGPT) — GEO 허용
-        userAgent: 'GPTBot',
-        allow: '/',
-        disallow: ['/api/', '/login', '/settings', '/users', '/inquiries'],
-      },
-      {
-        // Google-Extended (Gemini) — GEO 허용
-        userAgent: 'Google-Extended',
-        allow: '/',
-        disallow: ['/api/', '/login', '/settings', '/users', '/inquiries'],
-      },
-      {
-        // ClaudeBot (Claude) — GEO 허용
-        userAgent: 'ClaudeBot',
-        allow: '/',
-        disallow: ['/api/', '/login', '/settings', '/users', '/inquiries'],
-      },
-      {
-        // Bingbot — 허용
-        userAgent: 'Bingbot',
-        allow: '/',
-        disallow: ['/api/', '/login', '/settings', '/users', '/inquiries'],
-      },
-      {
-        // Yeti (Naver) — 허용
-        userAgent: 'Yeti',
-        allow: '/',
-        disallow: ['/api/', '/login', '/settings', '/users', '/inquiries'],
+        disallow: '/',
       },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
   };
 }

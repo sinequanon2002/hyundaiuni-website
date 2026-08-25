@@ -5,12 +5,10 @@ import { ComparisonSection } from "@/components/sections/ComparisonSection";
 import { ProcessSection } from "@/components/sections/ProcessSection";
 import { WasteTagsSection } from "@/components/sections/WasteTagsSection";
 import { CtaSection } from "@/components/sections/CtaSection";
-import { StructuredData } from "@/components/seo/StructuredData";
 
 export default function Home() {
   return (
     <main className="flex flex-col font-pretendard">
-      <StructuredData />
       {/* 1. 핵심 메시지 + 즉시 CTA */}
       <HeroSection />
       {/* 2. 신뢰 수치 (카운트업) */}

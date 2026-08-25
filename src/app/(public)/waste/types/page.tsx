@@ -18,32 +18,11 @@ const iconMap: Record<string, React.ElementType> = {
   Fuel, Mountain, Zap, Skull, Stethoscope,
 };
 
-const howToSchema = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  name: "지정폐기물 수거·운반 처리 절차",
-  description: "지정폐기물 배출자가 알아야 할 6단계 적법 처리 절차.",
-  totalTime: "P1D",
-  step: [
-    { "@type": "HowToStep", position: 1, name: "문의 및 상담", url: "/waste/types#step-1" },
-    { "@type": "HowToStep", position: 2, name: "견적 및 위·수탁 계약 체결", url: "/waste/types#step-2" },
-    { "@type": "HowToStep", position: 3, name: "전자인계서 작성 (올바로시스템)", url: "/waste/types#step-3" },
-    { "@type": "HowToStep", position: 4, name: "허가 차량으로 수거·운반", url: "/waste/types#step-4" },
-    { "@type": "HowToStep", position: 5, name: "공인 처리시설 인계·적정 처리", url: "/waste/types#step-5" },
-    { "@type": "HowToStep", position: 6, name: "처리 결과 통보 및 증빙 서류 제공", url: "/waste/types#step-6" },
-  ],
-};
-
 export default function ServicePage() {
   const [openId, setOpenId] = useState<number | null>(null);
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-      />
-
       <div className="max-w-6xl mx-auto px-4 py-12 md:py-20 animate-fade-in-up">
 
         {/* ── 지정폐기물이란? ── */}
