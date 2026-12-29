@@ -4,6 +4,8 @@
 
 Worker 이름: `hyundai-uni-website`
 
+`wrangler.jsonc`의 `main`은 `worker.js`입니다. OpenNext가 `/_next/image`를 미들웨어보다 먼저 처리하므로, 이 래퍼가 모든 Worker 응답에 `X-Robots-Tag`를 붙입니다.
+
 ## 소유자가 만들어야 하는 리소스
 
 로컬 preview는 Wrangler가 R2/D1/DO/Images를 시뮬레이션합니다. **원격 배포 전에** 아래를 만드세요.
@@ -16,7 +18,7 @@ npx wrangler r2 bucket create hyundai-uni-website-opennext-cache
 npx wrangler d1 create hyundai-uni-website-tag-cache
 ```
 
-`d1 create`가 출력한 `database_id`를 `wrangler.jsonc`의 `NEXT_TAG_CACHE_D1.database_id`에 넣습니다. 현재 값은 placeholder(`00000000-0000-0000-0000-000000000000`)입니다.
+R2 버킷 `hyundai-uni-website-opennext-cache`와 D1 `hyundai-uni-website-tag-cache` (`04ae3ba2-2c10-4d05-ac47-f35b8adea389`)는 `wrangler.jsonc`에 반영되어 있습니다.
 
 추가로 Cloudflare 대시보드에서 해당 계정/존에 **Cloudflare Images**를 켜야 `next/image` 최적화가 동작합니다. Images 바인딩 이름은 `IMAGES`입니다.
 

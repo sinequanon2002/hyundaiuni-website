@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "hyundai-uni-website",
-  "main": ".open-next/worker.js",
+  "main": "worker.js",
   "compatibility_date": "2026-12-29",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "upload_source_maps": true,
@@ -34,8 +34,7 @@
     {
       "binding": "NEXT_TAG_CACHE_D1",
       "database_name": "hyundai-uni-website-tag-cache",
-      // 배포 전 `wrangler d1 create hyundai-uni-website-tag-cache` 후 실제 ID로 교체
-      "database_id": "00000000-0000-0000-0000-000000000000"
+      "database_id": "04ae3ba2-2c10-4d05-ac47-f35b8adea389"
     }
   ],
   "durable_objects": {
