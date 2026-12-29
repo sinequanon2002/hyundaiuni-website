@@ -10,11 +10,12 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "공지 수정" };
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
-export default async function EditNoticePage({ params }: Props) {
-  const supabase = createClient();
+export default async function EditNoticePage(props: Props) {
+  const params = await props.params;
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 

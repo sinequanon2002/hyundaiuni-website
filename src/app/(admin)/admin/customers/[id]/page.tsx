@@ -26,9 +26,10 @@ function fmt(n: number) {
   return n.toLocaleString("ko-KR") + "원";
 }
 
-interface PageProps { params: { id: string } }
+interface PageProps { params: Promise<{ id: string }> }
 
-export default async function CustomerDetailPage({ params }: PageProps) {
+export default async function CustomerDetailPage(props: PageProps) {
+  const params = await props.params;
   const [customerResult, dispatchResult] = await Promise.all([
     getCustomerById(params.id),
     getDispatches({ customer_id: params.id, pageSize: 50 }),

@@ -21,14 +21,15 @@ const STATUS_COLORS: Record<DispatchStatus, string> = {
 };
 
 interface PageProps {
-  searchParams: { status?: string; q?: string; page?: string };
+  searchParams: Promise<{ status?: string; q?: string; page?: string }>;
 }
 
 function fmt(n: number) {
   return n.toLocaleString("ko-KR") + "원";
 }
 
-export default async function AdminDispatchesPage({ searchParams }: PageProps) {
+export default async function AdminDispatchesPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const status  = (searchParams.status as DispatchStatus | "all") ?? "all";
   const search  = searchParams.q ?? "";
   const page    = Number(searchParams.page ?? 1);

@@ -16,7 +16,7 @@ export default async function AdminLayout({
   children: React.ReactNode;
 }) {
   // 1) 세션 확인 (미들웨어에서 이미 처리하지만, 레이아웃에서 이중 검증)
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

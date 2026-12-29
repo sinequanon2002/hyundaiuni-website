@@ -94,7 +94,7 @@ export async function submitInquiry(
   const data = parsed.data;
 
   // 로그인된 사용자이면 user_id 연결
-  const userClient = createClient();
+  const userClient = await createClient();
   const { data: { user } } = await userClient.auth.getUser();
   const userId = user?.id ?? null;
 
@@ -198,7 +198,7 @@ export async function submitInquiry(
 // ─── 관리자 전용: 역할 검증 헬퍼 ─────────────────────────────────────────────────
 
 async function requireStaff(): Promise<{ id: string; full_name: string | null }> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

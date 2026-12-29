@@ -6,9 +6,10 @@ import { DispatchForm } from "@/components/admin/DispatchForm";
 import { getCustomers } from "@/lib/actions/customers";
 import { createAdminClient } from "@/lib/supabase/admin";
 
-interface PageProps { params: { id: string } }
+interface PageProps { params: Promise<{ id: string }> }
 
-export default async function EditDispatchPage({ params }: PageProps) {
+export default async function EditDispatchPage(props: PageProps) {
+  const params = await props.params;
   const [result, custResult] = await Promise.all([
     getDispatchById(params.id),
     getCustomers({ page: 1, pageSize: 200 }),

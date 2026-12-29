@@ -4,10 +4,11 @@ import { CustomerForm } from "@/components/admin/CustomerForm";
 import { getInquiryById } from "@/lib/actions/inquiry";
 
 interface PageProps {
-  searchParams: { inquiry_id?: string };
+  searchParams: Promise<{ inquiry_id?: string }>;
 }
 
-export default async function NewCustomerPage({ searchParams }: PageProps) {
+export default async function NewCustomerPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const { inquiry_id } = searchParams;
 
   let defaultCustomer;

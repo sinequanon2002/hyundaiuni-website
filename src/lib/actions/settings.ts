@@ -7,7 +7,7 @@ import { isAdmin, isStaff, type UserRole, USER_ROLES } from "@/lib/auth/roles";
 import type { ActionResult } from "./inquiry";
 
 async function requireAdmin(): Promise<void> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("인증이 필요합니다");
 
@@ -22,7 +22,7 @@ async function requireAdmin(): Promise<void> {
 }
 
 async function requireStaff(): Promise<void> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("인증이 필요합니다");
 
@@ -72,7 +72,7 @@ export async function updateNoticeWriteRoles(
     return { success: false, error: "최소 1개의 역할을 선택해야 합니다" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const adminClient = createAdminClient();
 
@@ -125,7 +125,7 @@ export async function updatePortfolioWriteRoles(
     return { success: false, error: "최소 1개의 역할을 선택해야 합니다" };
   }
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   const adminClient = createAdminClient();
 

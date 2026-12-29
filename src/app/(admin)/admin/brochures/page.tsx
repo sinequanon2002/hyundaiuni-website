@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface PageProps {
-  searchParams: { status?: string; page?: string };
+  searchParams: Promise<{ status?: string; page?: string }>;
 }
 
 const STATUS_TABS = [
@@ -21,7 +21,8 @@ const STATUS_BADGE: Record<BrochureStatus, { label: string; cls: string }> = {
   rejected: { label: "반려",     cls: "bg-slate-100  text-slate-500"  },
 };
 
-export default async function AdminBrochuresPage({ searchParams }: PageProps) {
+export default async function AdminBrochuresPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const status = (searchParams.status ?? "all") as BrochureStatus | "all";
   const page = Math.max(1, parseInt(searchParams.page ?? "1", 10));
 

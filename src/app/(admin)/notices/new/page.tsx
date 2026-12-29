@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "공지 작성" };
 
 export default async function NewNoticePage() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 

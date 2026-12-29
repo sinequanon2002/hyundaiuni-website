@@ -20,10 +20,11 @@ const categoryColorMap: Record<string, string> = {
 const ITEMS_PER_PAGE = 10;
 
 interface Props {
-  searchParams: { page?: string; search?: string; category?: string };
+  searchParams: Promise<{ page?: string; search?: string; category?: string }>;
 }
 
-export default async function NoticePage({ searchParams }: Props) {
+export default async function NoticePage(props: Props) {
+  const searchParams = await props.searchParams;
   const page = Math.max(1, parseInt(searchParams.page ?? "1", 10));
   const search = searchParams.search ?? "";
   const category = searchParams.category ?? "";

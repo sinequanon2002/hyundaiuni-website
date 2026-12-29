@@ -32,7 +32,7 @@ export interface NoticeFilters {
 // ─── 헬퍼 ──────────────────────────────────────────────────────────────────────
 
 async function requireStaff(): Promise<string> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("인증이 필요합니다");
 
@@ -60,7 +60,7 @@ async function getWriteRoles(): Promise<UserRole[]> {
 
 /** 현재 사용자가 공지 작성 권한이 있는지 확인 */
 async function requireWritePermission(): Promise<{ userId: string; authorName: string }> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("인증이 필요합니다");
 

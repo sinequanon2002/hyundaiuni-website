@@ -21,10 +21,11 @@ function isCustomerNext(next?: string) {
 }
 
 interface PageProps {
-  searchParams: { error?: string; next?: string };
+  searchParams: Promise<{ error?: string; next?: string }>;
 }
 
-export default function LoginPage({ searchParams }: PageProps) {
+export default async function LoginPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const errorMsg = searchParams.error
     ? (ERROR_MESSAGES[searchParams.error] ?? "로그인 중 오류가 발생했습니다.")
     : null;

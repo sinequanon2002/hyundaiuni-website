@@ -8,7 +8,7 @@ import { Resend } from "resend";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isStaff } from "@/lib/auth/roles";
-import { QuotePdf } from "@/components/pdf/QuotePdf";
+import { QuotePdf, ensureQuotePdfFonts } from "@/components/pdf/QuotePdf";
 import { QuoteEmail } from "@/emails/QuoteEmail";
 import type { ActionResult } from "./inquiry";
 
@@ -71,7 +71,7 @@ export interface CreateQuoteInput {
 // ─── 권한 헬퍼 ────────────────────────────────────────────────────────────────
 
 async function requireStaff() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("인증이 필요합니다");
 
@@ -248,6 +248,7 @@ export async function generateQuotePdf(
     const issuedAt = new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
 
     // PDF 렌더링
+    await ensureQuotePdfFonts();
     const pdfBuffer = await renderToBuffer(
       React.createElement(QuotePdf, { quote: q, issuedAt }) as React.ReactElement<DocumentProps>
     );
@@ -307,6 +308,7 @@ export async function sendQuotation(
   try {
     // 2. PDF 생성
     const issuedAt = new Date().toLocaleDateString("ko-KR", { timeZone: "Asia/Seoul" });
+    await ensureQuotePdfFonts();
     const pdfBuffer = await renderToBuffer(
       React.createElement(QuotePdf, { quote, issuedAt }) as React.ReactElement<DocumentProps>
     );

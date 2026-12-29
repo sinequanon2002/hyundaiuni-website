@@ -33,7 +33,7 @@ export interface PortfolioFilters {
 // ─── 헬퍼 ──────────────────────────────────────────────────────────────────────
 
 async function requireStaff(): Promise<string> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -64,7 +64,7 @@ async function requireWritePermission(): Promise<{
   userId: string;
   authorName: string;
 }> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

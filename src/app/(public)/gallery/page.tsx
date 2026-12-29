@@ -10,10 +10,11 @@ import type { Metadata } from "next";
 const ITEMS_PER_PAGE = 12;
 
 interface Props {
-  searchParams: { category?: string; region?: string; year?: string; page?: string };
+  searchParams: Promise<{ category?: string; region?: string; year?: string; page?: string }>;
 }
 
-export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const searchParams = await props.searchParams;
   const region = searchParams.region ?? "";
   const category = searchParams.category ?? "";
 
@@ -42,7 +43,8 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   };
 }
 
-export default async function GalleryPage({ searchParams }: Props) {
+export default async function GalleryPage(props: Props) {
+  const searchParams = await props.searchParams;
   const category = searchParams.category ?? "";
   const region = searchParams.region ?? "";
   const year = searchParams.year ?? "";

@@ -45,7 +45,7 @@ export interface CreateCustomerInput {
 // ─── 권한 헬퍼 ────────────────────────────────────────────────────────────────
 
 async function requireStaff() {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) throw new Error("인증이 필요합니다");
 

@@ -3,14 +3,15 @@ import { getCustomers } from "@/lib/actions/customers";
 import { Building2, Plus, Search, Users } from "lucide-react";
 
 interface PageProps {
-  searchParams: { q?: string; page?: string };
+  searchParams: Promise<{ q?: string; page?: string }>;
 }
 
 function fmt(n: number) {
   return n.toLocaleString("ko-KR") + "원";
 }
 
-export default async function AdminCustomersPage({ searchParams }: PageProps) {
+export default async function AdminCustomersPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const search = searchParams.q ?? "";
   const page   = Number(searchParams.page ?? 1);
 

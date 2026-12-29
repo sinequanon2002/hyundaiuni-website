@@ -29,7 +29,7 @@ const STATUS_COLOR: Record<string, string> = {
 
 export default async function InquiryStatusPage() {
   // 로그인 여부 확인
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   // 로그인된 고객: 내 문의 목록 표시

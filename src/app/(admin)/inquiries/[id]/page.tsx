@@ -7,7 +7,7 @@ import { InquiryStatusUpdateForm } from "@/components/admin/InquiryStatusUpdateF
 import { ArrowLeft, Building2, User, Phone, Mail, MapPin, Package, Camera, Calendar } from "lucide-react";
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 function DetailRow({ label, value, icon: Icon }: { label: string; value: string | null | undefined; icon?: React.ElementType }) {
@@ -23,7 +23,8 @@ function DetailRow({ label, value, icon: Icon }: { label: string; value: string 
   );
 }
 
-export default async function AdminInquiryDetailPage({ params }: PageProps) {
+export default async function AdminInquiryDetailPage(props: PageProps) {
+  const params = await props.params;
   const result = await getInquiryById(params.id);
 
   if (!result.success || !result.data) {

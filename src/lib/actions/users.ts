@@ -20,7 +20,7 @@ export interface StaffUser {
 // ─── 권한 검증 헬퍼 ──────────────────────────────────────────────────────────────
 
 async function requireAdmin(): Promise<void> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
@@ -106,7 +106,7 @@ export async function updateUserRole(
       return { success: false, error: "유효하지 않은 역할입니다" };
     }
 
-    const supabase = createClient();
+    const supabase = await createClient();
     const {
       data: { user: currentUser },
     } = await supabase.auth.getUser();
@@ -199,7 +199,7 @@ export async function deleteStaffUser(targetUserId: string): Promise<ActionResul
   try {
     await requireAdmin();
 
-    const supabase = createClient();
+    const supabase = await createClient();
     const {
       data: { user: currentUser },
     } = await supabase.auth.getUser();

@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 const ITEMS_PER_PAGE = 9;
 
 interface Props {
-  searchParams: { category?: string; page?: string };
+  searchParams: Promise<{ category?: string; page?: string }>;
 }
 
 function formatDate(dateStr: string) {
@@ -24,7 +24,8 @@ function formatDate(dateStr: string) {
   });
 }
 
-export default async function BlogPage({ searchParams }: Props) {
+export default async function BlogPage(props: Props) {
+  const searchParams = await props.searchParams;
   const category = searchParams.category ?? "";
   const page     = Math.max(1, parseInt(searchParams.page ?? "1", 10));
 

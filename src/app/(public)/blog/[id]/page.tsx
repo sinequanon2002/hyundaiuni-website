@@ -5,14 +5,15 @@ import { ChevronLeft, Eye, Calendar, Tag, BookOpen } from "lucide-react";
 import type { Metadata } from "next";
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 function extractDescription(html: string, maxLength = 155): string {
   return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLength);
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const result = await getBlogPostById(params.id);
   if (!result.success || !result.data) return { title: "폐기물 정보 자료실" };
   const { title, excerpt, content, thumbnail_url } = result.data;
@@ -36,7 +37,8 @@ const categoryColorMap: Record<string, string> = {
   "회사 소식":    "bg-yellow-100 text-yellow-800",
 };
 
-export default async function BlogDetailPage({ params }: Props) {
+export default async function BlogDetailPage(props: Props) {
+  const params = await props.params;
   const result = await getBlogPostById(params.id);
   if (!result.success || !result.data) notFound();
 

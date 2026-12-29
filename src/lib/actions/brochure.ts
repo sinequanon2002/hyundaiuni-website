@@ -92,7 +92,7 @@ export async function getBrochureRequests(filters?: {
   page?: number;
   pageSize?: number;
 }): Promise<ActionResult<{ requests: BrochureRequest[]; total: number; totalPages: number }>> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "인증이 필요합니다" };
 
@@ -126,7 +126,7 @@ export async function getBrochureRequests(filters?: {
 }
 
 export async function approveBrochureRequest(id: string): Promise<ActionResult> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "인증이 필요합니다" };
 
@@ -184,7 +184,7 @@ export async function approveBrochureRequest(id: string): Promise<ActionResult> 
 }
 
 export async function rejectBrochureRequest(id: string): Promise<ActionResult> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "인증이 필요합니다" };
 

@@ -30,10 +30,11 @@ function fmt(n: number) {
 }
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
-export default async function QuoteDetailPage({ params }: PageProps) {
+export default async function QuoteDetailPage(props: PageProps) {
+  const params = await props.params;
   const result = await getQuotationById(params.id);
   if (!result.success || !result.data) notFound();
 

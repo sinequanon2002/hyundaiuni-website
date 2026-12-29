@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = { title: "현장갤러리 관리" };
 
 interface Props {
-  searchParams: { page?: string; category?: string };
+  searchParams: Promise<{ page?: string; category?: string }>;
 }
 
 async function DeleteButton({ id }: { id: string }) {
@@ -27,8 +27,9 @@ async function DeleteButton({ id }: { id: string }) {
   );
 }
 
-export default async function GalleryAdminPage({ searchParams }: Props) {
-  const supabase = createClient();
+export default async function GalleryAdminPage(props: Props) {
+  const searchParams = await props.searchParams;
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 

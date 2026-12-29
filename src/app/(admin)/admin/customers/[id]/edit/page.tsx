@@ -4,9 +4,10 @@ import { ArrowLeft } from "lucide-react";
 import { getCustomerById } from "@/lib/actions/customers";
 import { CustomerForm } from "@/components/admin/CustomerForm";
 
-interface PageProps { params: { id: string } }
+interface PageProps { params: Promise<{ id: string }> }
 
-export default async function EditCustomerPage({ params }: PageProps) {
+export default async function EditCustomerPage(props: PageProps) {
+  const params = await props.params;
   const result = await getCustomerById(params.id);
   if (!result.success || !result.data) notFound();
 
