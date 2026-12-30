@@ -35,7 +35,7 @@ export function GalleryForm({ item }: Props) {
     try {
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("bucket", "content-images");
+      formData.append("bucket", "hyundaiuni-content-images");
 
       const res = await fetch("/api/upload", { method: "POST", body: formData });
       const json = await res.json();

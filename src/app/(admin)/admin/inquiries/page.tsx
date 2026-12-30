@@ -5,11 +5,11 @@ import { InquirySearchInput } from "@/components/admin/InquirySearchInput";
 import { ChevronLeft, ChevronRight, UserCircle } from "lucide-react";
 
 interface PageProps {
-  searchParams: {
+  searchParams: Promise<{
     status?: string;
     page?: string;
     search?: string;
-  };
+  }>;
 }
 
 const STATUS_TABS: { value: string; label: string }[] = [
@@ -21,7 +21,8 @@ const STATUS_TABS: { value: string; label: string }[] = [
   { value: "cancelled", label: "취소" },
 ];
 
-export default async function AdminInquiriesPage({ searchParams }: PageProps) {
+export default async function AdminInquiriesPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const status = (searchParams.status ?? "all") as InquiryStatus | "all";
   const page = Math.max(1, parseInt(searchParams.page ?? "1", 10));
   const search = searchParams.search ?? "";

@@ -1,4 +1,5 @@
 import { createMiddlewareClient } from "@/lib/supabase/middleware";
+import { applyRobotsHeader } from "@/lib/robots-header";
 import { type NextRequest, NextResponse } from "next/server";
 
 /** 관리자 백오피스: /admin/* 전체 보호 */
@@ -13,7 +14,19 @@ function isCustomerPath(pathname: string): boolean {
   return CUSTOMER_PATHS.some((p) => pathname === p || pathname.startsWith(p + "/"));
 }
 
+function withRobots(response: NextResponse): NextResponse {
+  applyRobotsHeader(response.headers);
+  return response;
+}
+
 export async function middleware(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+
+  // 이미지 최적화 응답은 next.config headers가 Cloudflare에서 빠질 수 있어 여기서 직접 붙인다.
+  if (pathname.startsWith("/_next/image")) {
+    return withRobots(NextResponse.next());
+  }
+
   const { supabase, supabaseResponse } = createMiddlewareClient(request);
 
   // 세션 갱신 (SSR 쿠키 동기화 — 반드시 호출해야 함)
@@ -21,14 +34,12 @@ export async function middleware(request: NextRequest) {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { pathname } = request.nextUrl;
-
   // 관리자 라우트: 미인증 시 로그인으로 리다이렉트
   if (isAdminPath(pathname) && !user) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname);
-    return NextResponse.redirect(loginUrl);
+    return withRobots(NextResponse.redirect(loginUrl));
   }
 
   // 고객 마이페이지 라우트: 미인증 시 로그인으로 리다이렉트
@@ -36,7 +47,7 @@ export async function middleware(request: NextRequest) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
     loginUrl.searchParams.set("next", pathname);
-    return NextResponse.redirect(loginUrl);
+    return withRobots(NextResponse.redirect(loginUrl));
   }
 
   // 로그인/회원가입 페이지: 이미 로그인된 경우 리다이렉트
@@ -46,10 +57,10 @@ export async function middleware(request: NextRequest) {
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = safeNext;
     redirectUrl.search = "";
-    return NextResponse.redirect(redirectUrl);
+    return withRobots(NextResponse.redirect(redirectUrl));
   }
 
-  return supabaseResponse;
+  return withRobots(supabaseResponse);
 }
 
 export const config = {
@@ -57,9 +68,10 @@ export const config = {
     /*
      * 다음 경로를 제외한 모든 요청에 미들웨어 적용
      * - _next/static (정적 파일)
-     * - _next/image (이미지 최적화)
      * - favicon.ico, 이미지 파일
+     * _next/image 는 포함해 X-Robots-Tag 를 붙인다.
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/_next/image",
   ],
 };

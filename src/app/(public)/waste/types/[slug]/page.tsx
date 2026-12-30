@@ -38,14 +38,15 @@ const iconMap: Record<string, React.ElementType> = {
 };
 
 interface Props {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
   return wasteTypeDetails.map((d) => ({ slug: d.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const detail = wasteTypeDetailBySlug[params.slug];
   if (!detail) return { title: "지정폐기물" };
   return {
@@ -54,7 +55,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default function WasteTypeDetailPage({ params }: Props) {
+export default async function WasteTypeDetailPage(props: Props) {
+  const params = await props.params;
   const detail = wasteTypeDetailBySlug[params.slug];
   if (!detail) notFound();
 

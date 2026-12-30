@@ -9,10 +9,11 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = { title: "갤러리 수정" };
 
-interface Props { params: { id: string } }
+interface Props { params: Promise<{ id: string }> }
 
-export default async function EditGalleryPage({ params }: Props) {
-  const supabase = createClient();
+export default async function EditGalleryPage(props: Props) {
+  const params = await props.params;
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 

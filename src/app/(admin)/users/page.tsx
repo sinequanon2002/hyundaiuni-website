@@ -160,7 +160,7 @@ function formatDate(iso: string | null) {
 
 export default async function UsersPage() {
   // admin/super_admin만 접근 가능
-  const supabase  = createClient();
+  const supabase  = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");

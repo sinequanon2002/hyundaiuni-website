@@ -26,7 +26,7 @@ function getFileExt(url: string): string {
 }
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 function DetailRow({
@@ -50,7 +50,8 @@ function DetailRow({
   );
 }
 
-export default async function AdminInquiryDetailPage({ params }: PageProps) {
+export default async function AdminInquiryDetailPage(props: PageProps) {
+  const params = await props.params;
   const [result, activitiesResult, staffResult] = await Promise.all([
     getInquiryById(params.id),
     getInquiryActivities(params.id),

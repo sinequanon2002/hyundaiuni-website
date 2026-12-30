@@ -149,7 +149,7 @@ function formatDate(iso: string | null) {
 }
 
 export default async function UsersPage() {
-  const supabase  = createClient();
+  const supabase  = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
 
   if (!user) redirect("/login");

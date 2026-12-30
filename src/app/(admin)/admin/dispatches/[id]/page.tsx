@@ -22,9 +22,10 @@ const STATUS_COLORS: Record<string, string> = {
 
 function fmt(n: number) { return n.toLocaleString("ko-KR") + "원"; }
 
-interface PageProps { params: { id: string } }
+interface PageProps { params: Promise<{ id: string }> }
 
-export default async function DispatchDetailPage({ params }: PageProps) {
+export default async function DispatchDetailPage(props: PageProps) {
+  const params = await props.params;
   const result = await getDispatchById(params.id);
   if (!result.success || !result.data) notFound();
 

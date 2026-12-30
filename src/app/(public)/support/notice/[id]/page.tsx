@@ -8,14 +8,15 @@ import { ChevronUp, ChevronDown, List, Eye, Calendar, Tag } from "lucide-react";
 import type { Metadata } from "next";
 
 interface Props {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
 function extractDescription(html: string, maxLength = 155): string {
   return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, maxLength);
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const params = await props.params;
   const result = await getNoticeById(params.id);
   if (!result.success || !result.data) return { title: "공지사항" };
   const { title, content } = result.data;
@@ -32,7 +33,8 @@ const categoryColorMap: Record<string, string> = {
   "시스템점검": "bg-yellow-100 text-yellow-700",
 };
 
-export default async function NoticeDetailPage({ params }: Props) {
+export default async function NoticeDetailPage(props: Props) {
+  const params = await props.params;
   const result = await getNoticeById(params.id);
   if (!result.success || !result.data) notFound();
 

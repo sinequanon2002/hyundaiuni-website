@@ -21,10 +21,11 @@ const STATUS_COLORS: Record<string, string> = {
 function fmt(n: number) { return n.toLocaleString("ko-KR") + "원"; }
 
 interface PageProps {
-  searchParams: { status?: string; page?: string };
+  searchParams: Promise<{ status?: string; page?: string }>;
 }
 
-export default async function AdminInvoicesPage({ searchParams }: PageProps) {
+export default async function AdminInvoicesPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const status   = (searchParams.status as "pending" | "issued" | "paid" | "cancelled" | "all") ?? "all";
   const page     = Number(searchParams.page ?? 1);
 

@@ -38,10 +38,11 @@ const NOTIFICATION_LABEL: Record<string, string> = {
 };
 
 interface PageProps {
-  params: { id: string };
+  params: Promise<{ id: string }>;
 }
 
-export default async function MyInquiryDetailPage({ params }: PageProps) {
+export default async function MyInquiryDetailPage(props: PageProps) {
+  const params = await props.params;
   const result = await getMyInquiryById(params.id);
 
   if (!result.success || !result.data) {

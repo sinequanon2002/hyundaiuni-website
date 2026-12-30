@@ -23,7 +23,7 @@ export default async function CustomerLayout({
   children: React.ReactNode;
 }) {
   // 1) 인증 확인 — 미들웨어에서 처리하지만 레이아웃에서도 이중 검증
-  const supabase = createClient();
+  const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();

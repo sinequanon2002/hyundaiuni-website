@@ -80,7 +80,7 @@ export async function searchInquiriesByPhone(
 // ─── 인증 헬퍼 ───────────────────────────────────────────────────────────────
 
 async function requireCustomer(): Promise<string> {
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=/my");
 
@@ -165,7 +165,7 @@ export async function getMyInquiryById(id: string): Promise<ActionResult<MyInqui
 
 export async function getMyProfile(): Promise<ActionResult<CustomerProfile>> {
   const userId = await requireCustomer();
-  const supabase = createClient();
+  const supabase = await createClient();
 
   await supabase.auth.getUser();
   const adminClient = createAdminClient();
@@ -253,13 +253,13 @@ export async function register(formData: FormData): Promise<void> {
 
   const { email, password, full_name, company_name, phone } = parsed.data;
 
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
       // 트리거(handle_new_user)가 raw_user_meta_data에서 full_name을 읽어 profiles에 저장
-      data: { full_name },
+      data: { full_name, app_project: "hyundaiuni" },
     },
   });
 

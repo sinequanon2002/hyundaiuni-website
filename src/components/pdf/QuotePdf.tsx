@@ -10,20 +10,62 @@ import path from "path";
 import { COMPANY } from "@/lib/constants";
 import type { Quotation } from "@/lib/actions/quotes";
 
-// 서버에서만 실행. Next.js 클라이언트 번들 제외
-Font.register({
-  family: "NanumGothic",
-  fonts: [
-    {
-      src: path.join(process.cwd(), "public", "fonts", "NanumGothic-Regular.ttf"),
-      fontWeight: 400,
-    },
-    {
-      src: path.join(process.cwd(), "public", "fonts", "NanumGothic-Bold.ttf"),
-      fontWeight: 700,
-    },
-  ],
-});
+let fontsRegistered = false;
+
+async function loadFontSrc(filename: string): Promise<string> {
+  // Node/Vercel: 로컬 파일 경로 사용
+  try {
+    const fs = await import("node:fs");
+    const filePath = path.join(process.cwd(), "public", "fonts", filename);
+    if (fs.existsSync(filePath)) return filePath;
+  } catch {
+    // Workers 런타임에서는 파일시스템이 없을 수 있음
+  }
+
+  // Cloudflare Workers: 정적 자산 바인딩에서 폰트 로드
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    const { env } = await getCloudflareContext({ async: true });
+    const assets = (env as { ASSETS?: { fetch: typeof fetch } }).ASSETS;
+    if (assets) {
+      const response = await assets.fetch(
+        new Request(`https://assets.local/fonts/${filename}`)
+      );
+      if (response.ok) {
+        const buffer = Buffer.from(await response.arrayBuffer());
+        return `data:font/ttf;base64,${buffer.toString("base64")}`;
+      }
+    }
+  } catch {
+    // 로컬 next start / Vercel 에서는 Cloudflare 컨텍스트가 없음
+  }
+
+  const base = (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    process.env.NEXT_PUBLIC_BASE_URL ||
+    "https://hyundaiuni.kr"
+  ).replace(/\/$/, "");
+  return `${base}/fonts/${filename}`;
+}
+
+/** PDF 렌더 전에 한글 폰트를 등록한다. Node와 Workers 모두에서 동작해야 한다. */
+export async function ensureQuotePdfFonts(): Promise<void> {
+  if (fontsRegistered) return;
+
+  const [regular, bold] = await Promise.all([
+    loadFontSrc("NanumGothic-Regular.ttf"),
+    loadFontSrc("NanumGothic-Bold.ttf"),
+  ]);
+
+  Font.register({
+    family: "NanumGothic",
+    fonts: [
+      { src: regular, fontWeight: 400 },
+      { src: bold, fontWeight: 700 },
+    ],
+  });
+  fontsRegistered = true;
+}
 
 const S = StyleSheet.create({
   page: {

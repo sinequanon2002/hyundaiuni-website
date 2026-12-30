@@ -52,7 +52,7 @@ export async function getChecklistLeads(filters?: {
   pageSize?: number;
 }): Promise<ActionResult<{ leads: ChecklistLead[]; total: number; totalPages: number }>> {
   const { createClient } = await import("@/lib/supabase/server");
-  const supabase = createClient();
+  const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { success: false, error: "인증이 필요합니다" };
 

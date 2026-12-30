@@ -8,6 +8,7 @@ export function createMiddlewareClient(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      db: { schema: "hyundaiuni" },
       cookies: {
         getAll() {
           return request.cookies.getAll();

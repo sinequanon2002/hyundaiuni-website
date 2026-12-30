@@ -4,10 +4,11 @@ import { QuoteForm } from "@/components/admin/QuoteForm";
 import { getInquiryById } from "@/lib/actions/inquiry";
 
 interface PageProps {
-  searchParams: { inquiry_id?: string };
+  searchParams: Promise<{ inquiry_id?: string }>;
 }
 
-export default async function NewQuotePage({ searchParams }: PageProps) {
+export default async function NewQuotePage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const { inquiry_id } = searchParams;
 
   // 문의로부터 기본값 pre-fill

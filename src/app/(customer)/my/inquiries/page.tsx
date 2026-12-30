@@ -27,10 +27,11 @@ const STATUS_COLOR: Record<string, string> = {
 const STATUS_TABS = ["all", "pending", "reviewing", "quoted", "completed", "cancelled"] as const;
 
 interface PageProps {
-  searchParams: { status?: string; page?: string };
+  searchParams: Promise<{ status?: string; page?: string }>;
 }
 
-export default async function MyInquiriesPage({ searchParams }: PageProps) {
+export default async function MyInquiriesPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const status = searchParams.status ?? "all";
   const page = Number(searchParams.page ?? 1);
   const pageSize = 10;

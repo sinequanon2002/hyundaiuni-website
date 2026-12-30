@@ -5,10 +5,11 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { getCustomers } from "@/lib/actions/customers";
 
 interface PageProps {
-  searchParams: { customer_id?: string; quotation_id?: string };
+  searchParams: Promise<{ customer_id?: string; quotation_id?: string }>;
 }
 
-export default async function NewDispatchPage({ searchParams }: PageProps) {
+export default async function NewDispatchPage(props: PageProps) {
+  const searchParams = await props.searchParams;
   const { customer_id } = searchParams;
 
   const supabase = createAdminClient();
