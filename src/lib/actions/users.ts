@@ -160,7 +160,8 @@ export async function createStaffUser(
         email,
         password,
         email_confirm: true,
-        user_metadata: { full_name: fullName },
+        app_metadata: { project: "hyundaiuni" },
+        user_metadata: { full_name: fullName, app_project: "hyundaiuni" },
       });
 
     if (authError) {

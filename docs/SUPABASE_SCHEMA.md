@@ -26,3 +26,24 @@
 7. 중앙 프로젝트 API 설정에서 `hyundaiuni` 스키마를 Exposed schemas에 넣고, `anon` / `authenticated` / `service_role`에 USAGE 및 테이블·시퀀스·루틴 권한을 부여해야 합니다.
 8. 환경 변수 이름(`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`)은 유지하고 값만 중앙 프로젝트로 바꿉니다.
 9. 기존 `supabase/migrations/*.sql`은 수정 금지 규칙이 있으므로, 스키마 이전은 새 마이그레이션으로 작성해야 합니다.
+
+---
+
+## 중앙 에이전시 DB 이전 현황 (Phase 1, 2026-12-30)
+
+- **중앙 Supabase 프로젝트**: `pglixwciwmixsdqoxxrx` (`https://pglixwciwmixsdqoxxrx.supabase.co`)
+- **전용 스키마**: `hyundaiuni` (`supabase/migrations/20261230180000_hyundaiuni_schema.sql`)
+- **일감 허브 등록**: `ilgam.projects`에 `slug='hyundaiuni'`, `db_schema='hyundaiuni'`, `domain='hyundaiuni.kr'`로 등록
+- **클라이언트 설정**: `src/lib/supabase/{client,server,middleware,admin}.ts` 및 `scripts/create-admin.mjs`에 `db: { schema: "hyundaiuni" }` 적용
+- **Auth 트리거 격리**:
+  - `hyundaiuni.handle_new_user()` (`on_auth_user_created_hyundaiuni`): `raw_app_meta_data->>'project' = 'hyundaiuni'` 또는 `raw_user_meta_data->>'app_project' = 'hyundaiuni'`인 가입만 `hyundaiuni.profiles`에 적재
+  - `public.handle_new_user()` (`on_auth_user_created`): 위 조건이면 조기 반환해 waste-biz `public.profiles`에 hyundaiuni 가입자가 들어가지 않도록 격리
+  - 코드 측 `signUp` / `admin.createUser` 호출에 `project: "hyundaiuni"` / `app_project: "hyundaiuni"` 메타데이터 추가
+- **Storage 버킷 (충돌 방지 접두어)**:
+  - `content-images` → `hyundaiuni-content-images`
+  - `inquiry-attachments` → `hyundaiuni-inquiry-attachments`
+  - `quotes` → `hyundaiuni-quotes`
+  - `next.config.mjs`의 `images.remotePatterns` hostname을 `pglixwciwmixsdqoxxrx.supabase.co`로 변경
+- **컷오버 시 잔여 작업**:
+  - `auth.users` 이메일 충돌(`zeal4one@gmail.com`) 해소 후 `admin@hyundaiuni.kr` 등 계정 및 `hyundaiuni.profiles` / `author_id` / `actor_id` 복원
+  - `hyundaiuni.kr`(Vercel) 운영 트래픽이 구 DB(`lborhajspajikknfyyfi`)에 기록한 신규 데이터·스토리지 델타 동기화 후 환경 변수 전환

@@ -52,6 +52,7 @@ if (!SUPABASE_URL || !SERVICE_ROLE_KEY) {
 }
 
 const supabase = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
+  db: { schema: "hyundaiuni" },
   auth: { persistSession: false, autoRefreshToken: false },
 });
 
@@ -180,7 +181,8 @@ async function main() {
       email,
       password,
       email_confirm: true,                   // 이메일 인증 없이 바로 활성화
-      user_metadata: { full_name: fullName },
+      app_metadata: { project: "hyundaiuni" },
+      user_metadata: { full_name: fullName, app_project: "hyundaiuni" },
     });
 
   if (authError) {

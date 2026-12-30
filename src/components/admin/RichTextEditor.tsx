@@ -101,7 +101,7 @@ export function RichTextEditor({ value, onChange, placeholder = "내용을 입�
 
       const formData = new FormData();
       formData.append("file", file);
-      formData.append("bucket", "content-images");
+      formData.append("bucket", "hyundaiuni-content-images");
 
       try {
         const res = await fetch("/api/upload", { method: "POST", body: formData });

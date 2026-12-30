@@ -46,7 +46,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     const supabase = createAdminClient();
 
     const { error: uploadError } = await supabase.storage
-      .from("inquiry-attachments")
+      .from("hyundaiuni-inquiry-attachments")
       .upload(filename, buffer, { contentType: file.type });
 
     if (uploadError) {
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
     }
 
     const { data: urlData } = supabase.storage
-      .from("inquiry-attachments")
+      .from("hyundaiuni-inquiry-attachments")
       .getPublicUrl(filename);
 
     return NextResponse.json({ url: urlData.publicUrl });

@@ -259,7 +259,7 @@ export async function register(formData: FormData): Promise<void> {
     password,
     options: {
       // 트리거(handle_new_user)가 raw_user_meta_data에서 full_name을 읽어 profiles에 저장
-      data: { full_name },
+      data: { full_name, app_project: "hyundaiuni" },
     },
   });
 

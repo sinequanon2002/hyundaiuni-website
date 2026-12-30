@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { isStaff } from "@/lib/auth/roles";
 
-const ALLOWED_BUCKETS = ["content-images"] as const;
+const ALLOWED_BUCKETS = ["hyundaiuni-content-images"] as const;
 const MAX_SIZE = 5 * 1024 * 1024; // 5 MB
 const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/gif", "image/webp"];
 
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
 
   const formData = await request.formData();
   const file = formData.get("file") as File | null;
-  const bucket = (formData.get("bucket") as string) ?? "content-images";
+  const bucket = (formData.get("bucket") as string) ?? "hyundaiuni-content-images";
 
   if (!file) {
     return NextResponse.json({ error: "파일이 없습니다" }, { status: 400 });

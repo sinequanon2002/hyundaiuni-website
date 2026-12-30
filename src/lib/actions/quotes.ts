@@ -256,7 +256,7 @@ export async function generateQuotePdf(
     // Storage 업로드
     const fileName = `${q.quote_number}.pdf`;
     const { error: uploadErr } = await supabase.storage
-      .from("quotes")
+      .from("hyundaiuni-quotes")
       .upload(fileName, pdfBuffer, {
         contentType: "application/pdf",
         upsert: true,
@@ -267,7 +267,7 @@ export async function generateQuotePdf(
       return { success: false, error: "PDF 업로드 중 오류가 발생했습니다" };
     }
 
-    const { data: urlData } = supabase.storage.from("quotes").getPublicUrl(fileName);
+    const { data: urlData } = supabase.storage.from("hyundaiuni-quotes").getPublicUrl(fileName);
     const pdf_url = urlData.publicUrl;
 
     // DB 업데이트
@@ -316,7 +316,7 @@ export async function sendQuotation(
     // 3. Storage 업로드
     const fileName = `${quote.quote_number}.pdf`;
     const { error: uploadErr } = await supabase.storage
-      .from("quotes")
+      .from("hyundaiuni-quotes")
       .upload(fileName, pdfBuffer, { contentType: "application/pdf", upsert: true });
 
     if (uploadErr) {
@@ -324,7 +324,7 @@ export async function sendQuotation(
       return { success: false, error: "PDF 업로드 중 오류가 발생했습니다" };
     }
 
-    const { data: urlData } = supabase.storage.from("quotes").getPublicUrl(fileName);
+    const { data: urlData } = supabase.storage.from("hyundaiuni-quotes").getPublicUrl(fileName);
     const pdf_url = urlData.publicUrl;
 
     // 4. 이메일 발송 (PDF 첨부)
